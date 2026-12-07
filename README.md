@@ -9,7 +9,7 @@ composer require daemonlabs/shield-oidc
 php spark oidc:setup
 ```
 
-**[Read the full documentation](https://iamtherealtim.github.io/shield-oidc/)**: step-by-step provider guides, every option, account matching, the security model and troubleshooting. (Source in [`docs/`](docs/index.html); it's a single page that also works offline.)
+**[Read the full documentation](https://daemonlabsapp.github.io/shield-oidc/)**: step-by-step provider guides, every option, account matching, the security model and troubleshooting. (Source in [`docs/`](docs/index.html); it's a single page that also works offline.)
 
 ## Why this package
 
@@ -35,7 +35,7 @@ Shield handles passwords, magic links and tokens. Organizations often want their
 
 1. **Install:** `composer require daemonlabs/shield-oidc`, then `php spark oidc:setup` to create `app/Config/ShieldOidc.php`. Routes, commands, helper and messages are found by module discovery.
 2. **Exempt the routes** from Shield's global `session` filter if you use it: add `'oidc/*'` to its `except` list in `app/Config/Filters.php`.
-3. **Register your app** with the provider (see the [provider guides](https://iamtherealtim.github.io/shield-oidc/#entra)), add it to `app/Config/ShieldOidc.php`, and run `php spark oidc:check` for the redirect URI to register.
+3. **Register your app** with the provider (see the [provider guides](https://daemonlabsapp.github.io/shield-oidc/#entra)), add it to `app/Config/ShieldOidc.php`, and run `php spark oidc:check` for the redirect URI to register.
 4. **Show the button** on your login page:
 
    ```php
@@ -77,7 +77,7 @@ Settings are checked strictly: a misspelled or wrongly typed setting is an error
 
 ## Provider notes
 
-These come from each provider's documentation; the [full guides](https://iamtherealtim.github.io/shield-oidc/#entra) have the click paths.
+These come from each provider's documentation; the [full guides](https://daemonlabsapp.github.io/shield-oidc/#entra) have the click paths.
 
 - **Microsoft Entra ID.** Keep the `profile` scope (Entra sends `oid` only with it). Add the `email` and `xms_edov` optional claims: without `xms_edov`, Entra emails aren't trusted, even in a single tenant. A Web app needs a client secret. National clouds: set `authority` (`https://login.microsoftonline.us`, `https://login.partner.microsoftonline.cn`).
 - **Google.** Use `requiredClaims` `hd` (or an *Internal* OAuth audience) to limit sign-in to your Workspace. Google has no provider logout.
@@ -100,7 +100,7 @@ These come from each provider's documentation; the [full guides](https://iamther
 | `tokenAuthMethod`, `trustedAudiences`, `algorithms`, `userinfo` | Protocol details for unusual setups |
 | `reauthParams`, `requireAuthTime` | How a fresh sign-in is requested and checked when connecting an account |
 
-See the [options reference](https://iamtherealtim.github.io/shield-oidc/#options) for defaults and details.
+See the [options reference](https://daemonlabsapp.github.io/shield-oidc/#options) for defaults and details.
 
 ## Accounts and linking
 
@@ -110,7 +110,7 @@ See the [options reference](https://iamtherealtim.github.io/shield-oidc/#options
 
 ## Security
 
-Please report vulnerabilities privately via GitHub's "Report a vulnerability" (Security tab), not in public issues. See [SECURITY.md](SECURITY.md) and the documentation's [security section](https://iamtherealtim.github.io/shield-oidc/#security).
+Please report vulnerabilities privately via GitHub's "Report a vulnerability" (Security tab), not in public issues. See [SECURITY.md](SECURITY.md) and the documentation's [security section](https://daemonlabsapp.github.io/shield-oidc/#security).
 
 ## Testing
 
